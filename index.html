@@ -1,14 +1,38 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FOOT MONDIALE</title>
 <style>
-body{margin:0;background:#07140e;color:white;font-family:Arial}
-header{text-align:center;background:#123522;padding:25px}
-h1{color:#39e879}
-.card{background:#123522;margin:12px;padding:18px;border-radius:12px}
+*{box-sizing:border-box}
+body{margin:0;background:#07140e;color:white;font-family:Arial,sans-serif;padding-bottom:85px}
+header{background:#123522;padding:22px 12px;text-align:center;border-bottom:2px solid #39e879}
+header h1{margin:0;color:#39e879;font-size:25px}
+header p{margin:7px 0 0;color:#ddd}
+nav{display:flex;overflow-x:auto;background:#10251a;padding:9px;gap:7px;position:sticky;top:0;z-index:5}
+nav button,.btn{border:0;border-radius:9px;padding:11px 14px;background:#245438;color:white;font-weight:bold;white-space:nowrap}
+nav button.active,.btn.green{background:#39a85f;color:#06150c}
+main{padding:14px}
+.page{display:none}
+.page.active{display:block}
+h2{color:#39e879;margin-top:10px}
+.card{background:#123522;border:1px solid #286442;border-radius:13px;padding:15px;margin:10px 0}
+.card h3{margin:0 0 8px}
+.big{font-size:19px;font-weight:bold}
+.muted{color:#b9c9bf;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#123522;border:1px solid #286442;border-radius:12px;padding:17px 10px;text-align:center;cursor:pointer}
+.tile b{display:block;margin-top:8px}
+button{cursor:pointer}
+select{background:#123522;color:white;border:1px solid #39a85f;border-radius:8px;padding:10px}
+input{background:#123522;color:white;border:1px solid #39a85f;border-radius:8px;padding:10px;width:100%}
+.item{padding:12px;border-bottom:1px solid #315440}
+footer{position:fixed;bottom:0;left:0;right:0;background:#10251a;display:flex;justify-content:space-around;padding:10px 3px;z-index:8}
+footer button{background:transparent;border:0;color:white;font-size:12px}
+footer span{display:block;font-size:19px;margin-bottom:3px}
+a{color:#65e994}
 </style>
 </head>
 <body>
@@ -16,11 +40,210 @@ h1{color:#39e879}
 <h1>⚽ FOOT MONDIALE</h1>
 <p>Le football du monde entier 🌍</p>
 </header>
+
+<nav>
+<button class="active" onclick="ouvrir('accueil',this)">Accueil</button>
+<button onclick="ouvrir('matchs',this)">Matchs</button>
+<button onclick="ouvrir('classements',this)">Classements</button>
+<button onclick="ouvrir('clubs',this)">Clubs</button>
+<button onclick="ouvrir('actus',this)">Actualités</button>
+<button onclick="ouvrir('alertes',this)">Alertes</button>
+</nav>
+
 <main>
-<div class="card">⚽ Matchs et résultats</div>
-<div class="card">🏆 Classements mondiaux</div>
-<div class="card">🏟️ Clubs et équipes</div>
-<div class="card">📰 Actualités du football</div>
+<section id="accueil" class="page active">
+<div class="card">
+<h2>Bienvenue sur FOOT MONDIALE</h2>
+<p>Retrouve le football du monde entier dans une seule application.</p>
+<p class="muted">Matchs • Clubs • Championnats • Actualités</p>
+</div>
+<div class="grid">
+<div class="tile" onclick="ouvrir('matchs')">⚽<b>Matchs et résultats</b></div>
+<div class="tile" onclick="ouvrir('classements')">🏆<b>Classements</b></div>
+<div class="tile" onclick="ouvrir('clubs')">🏟️<b>Clubs et équipes</b></div>
+<div class="tile" onclick="ouvrir('actus')">📰<b>Actualités</b></div>
+</div>
+<div class="card">
+<h3>🌍 Le monde du football</h3>
+<p>Choisis une rubrique dans le menu pour commencer.</p>
+</div>
+</section>
+
+<section id="matchs" class="page">
+<h2>⚽ Matchs et résultats</h2>
+<p class="muted">Choisis un championnat puis charge les rencontres.</p>
+<select id="ligue">
+<option value="eng.1">Premier League</option>
+<option value="esp.1">Liga espagnole</option>
+<option value="fra.1">Ligue 1</option>
+<option value="ger.1">Bundesliga</option>
+<option value="ita.1">Serie A</option>
+<option value="uefa.champions">Ligue des champions</option>
+</select>
+<button class="btn green" onclick="chargerMatchs()">Afficher</button>
+<div id="listeMatchs" class="card">Appuie sur Afficher pour charger les matchs.</div>
+</section>
+
+<section id="classements" class="page">
+<h2>🏆 Classements</h2>
+<select id="ligueClassement">
+<option value="eng.1">Premier League</option>
+<option value="esp.1">Liga</option>
+<option value="fra.1">Ligue 1</option>
+<option value="ger.1">Bundesliga</option>
+<option value="ita.1">Serie A</option>
+</select>
+<button class="btn green" onclick="chargerClassement()">Afficher</button>
+<div id="listeClassement" class="card">Choisis un championnat.</div>
+</section>
+
+<section id="clubs" class="page">
+<h2>🏟️ Clubs et équipes</h2>
+<input id="rechercheClub" placeholder="Rechercher un club..." oninput="filtrerClubs()">
+<div id="listeClubs"></div>
+<div id="detailsClub"></div>
+</section>
+
+<section id="actus" class="page">
+<h2>📰 Actualités du football</h2>
+<p class="muted">Les actualités nécessitent une connexion Internet.</p>
+<button class="btn green" onclick="chargerActus()">Charger les actualités</button>
+<div id="listeActus" class="card">Appuie sur le bouton pour essayer de charger les nouvelles.</div>
+</section>
+
+<section id="alertes" class="page">
+<h2>🔔 Alertes et notifications</h2>
+<div class="card">
+<h3>Notifications</h3>
+<p>Autorise les notifications si ton téléphone et son navigateur les prennent en charge.</p>
+<button class="btn green" onclick="activerAlertes()">Activer les notifications</button>
+<p id="etatAlerte" class="muted">Aucune autorisation demandée.</p>
+</div>
+</section>
+
+<section id="infos" class="page">
+<h2>ℹ️ À propos</h2>
+<div class="card">
+<h3>FOOT MONDIALE</h3>
+<p>Une application consacrée au football mondial.</p>
+<p>Créée par Khadim Diakhaté.</p>
+<p class="muted">Version 2.0</p>
+</div>
+</section>
 </main>
+
+<footer>
+<button onclick="ouvrir('accueil')"><span>🏠</span>Accueil</button>
+<button onclick="ouvrir('matchs')"><span>⚽</span>Matchs</button>
+<button onclick="ouvrir('clubs')"><span>🏟️</span>Clubs</button>
+<button onclick="ouvrir('actus')"><span>📰</span>Actus</button>
+<button onclick="ouvrir('infos')"><span>ℹ️</span>Infos</button>
+</footer>
+
+<script>
+const clubs=[
+"Paris Saint-Germain","Real Madrid","FC Barcelona","Arsenal",
+"Liverpool","Bayern Munich","Juventus","Inter Milan",
+"Manchester City","Atlético Madrid","Chelsea","Manchester United",
+"AC Milan","Borussia Dortmund","Olympique de Marseille"
+];
+
+function ouvrir(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const page=document.getElementById(id);
+ if(page) page.classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+ window.scrollTo(0,0);
+ if(id==='clubs') afficherClubs();
+}
+function afficherClubs(){
+ const zone=document.getElementById('listeClubs');
+ zone.innerHTML=clubs.map(c=>`<div class="card item" onclick="voirClub('${c.replace(/'/g,"\\'")}')">🏟️ ${c} <span style="float:right">›</span></div>`).join('');
+}
+function filtrerClubs(){
+ const q=document.getElementById('rechercheClub').value.toLowerCase();
+ document.getElementById('listeClubs').innerHTML=clubs.filter(c=>c.toLowerCase().includes(q)).map(c=>`<div class="card item" onclick="voirClub('${c.replace(/'/g,"\\'")}')">🏟️ ${c} ›</div>`).join('');
+}
+async function voirClub(nom){
+ const zone=document.getElementById('detailsClub');
+ zone.innerHTML=`<div class="card"><h3>${nom}</h3><p>Chargement des informations et des joueurs...</p></div>`;
+ try{
+  const r=await fetch('https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t='+encodeURIComponent(nom));
+  const d=await r.json();
+  if(!d.teams||!d.teams[0]) throw Error();
+  const t=d.teams[0];
+  let joueurs=[];
+  try{
+   const rp=await fetch('https://www.thesportsdb.com/api/v1/json/123/lookup_all_players.php?id='+t.idTeam);
+   const dp=await rp.json();
+   joueurs=dp.player||[];
+  }catch(e){}
+  zone.innerHTML=`<div class="card">
+  <h3>${t.strTeam}</h3>
+  ${t.strBadge?`<img src="${t.strBadge}" style="width:85px;height:85px;object-fit:contain">`:''}
+  <p>🏆 Championnat : ${t.strLeague||'Non renseigné'}</p>
+  <p>📍 Pays : ${t.strCountry||'Non renseigné'}</p>
+  <p>${t.strStadium||''}</p>
+  <h3>👕 Joueurs</h3>
+  ${joueurs.length?joueurs.map(j=>`<div class="item">${j.strCutout?`<img src="${j.strCutout}" style="width:48px;height:48px;object-fit:contain;vertical-align:middle">`:''} <b>${j.strPlayer}</b><br><span class="muted">${j.strPosition||'Poste non renseigné'} • ${j.strNationality||'Nationalité non renseignée'}</span></div>`).join(''):'Joueurs indisponibles pour le moment.'}
+  </div>`;
+ }catch(e){
+  zone.innerHTML=`<div class="card"><h3>${nom}</h3><p>Impossible de charger les informations. Vérifie Internet et réessaie.</p></div>`;
+ }
+}
+async function chargerMatchs(){
+ const z=document.getElementById('listeMatchs');
+ z.innerHTML='Chargement des matchs...';
+ try{
+  const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+document.getElementById('ligue').value+'/scoreboard');
+  const d=await r.json();
+  const events=d.events||[];
+  z.innerHTML=events.length?events.map(e=>{
+   const c=e.competitions?.[0];
+   const equipes=c?.competitors||[];
+   const domicile=equipes.find(x=>x.homeAway==='home');
+   const exterieur=equipes.find(x=>x.homeAway==='away');
+   return `<div class="item"><b>${domicile?.team?.displayName||'Équipe'} - ${exterieur?.team?.displayName||'Équipe'}</b><br><span class="big">${domicile?.score??'-'} : ${exterieur?.score??'-'}</span><br><span class="muted">${c?.status?.type?.detail||e.date||''}</span></div>`;
+  }).join(''):'Aucun match disponible pour le moment.';
+ }catch(e){z.innerHTML='Chargement impossible. Vérifie ta connexion Internet.'}
+}
+async function chargerClassement(){
+ const z=document.getElementById('listeClassement');
+ z.innerHTML='Chargement du classement...';
+ try{
+  const id=document.getElementById('ligueClassement').value;
+  const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+id+'/standings');
+  const d=await r.json();
+  const entries=d.children?.[0]?.standings?.entries||d.standings?.entries||[];
+  z.innerHTML=entries.length?entries.map((e,i)=>{
+   const nom=e.team?.displayName||'Club';
+   const stats=e.stats||[];
+   const get=k=>stats.find(s=>s.name===k)?.displayValue??'-';
+   return `<div class="item"><b>${i+1}. ${nom}</b><br><span class="muted">MJ ${get('gamesPlayed')} • Pts ${get('points')} • V ${get('wins')}</span></div>`;
+  }).join(''):'Classement indisponible pour ce championnat.';
+ }catch(e){z.innerHTML='Impossible de charger le classement. Réessaie plus tard.'}
+}
+async function chargerActus(){
+ const z=document.getElementById('listeActus');
+ z.innerHTML='Recherche des actualités...';
+ try{
+  const url='https://www.thesportsdb.com/api/v1/json/123/eventspastleague.php?id=4328';
+  const r=await fetch(url);
+  const d=await r.json();
+  const events=d.events||[];
+  z.innerHTML=events.length?events.slice(0,10).map(e=>`<div class="item"><b>${e.strEvent||'Événement football'}</b><br><span class="muted">${e.dateEvent||''}</span></div>`).join(''):'Actualités indisponibles pour le moment.';
+ }catch(e){z.innerHTML='Les actualités ne sont pas disponibles. Réessaie plus tard.'}
+}
+async function activerAlertes(){
+ const z=document.getElementById('etatAlerte');
+ if(!('Notification' in window)){z.textContent='Les notifications ne sont pas prises en charge ici.';return}
+ try{
+  const p=await Notification.requestPermission();
+  z.textContent=p==='granted'?'Autorisation accordée. Les alertes en arrière-plan nécessitent une configuration supplémentaire.': 'Autorisation non accordée.';
+ }catch(e){z.textContent='Impossible de demander l’autorisation dans cette application.'}
+}
+afficherClubs();
+</script>
 </body>
 </html>
