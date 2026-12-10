@@ -5,37 +5,110 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FOOT MONDIALE</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#07140e;color:white;font-family:Arial,sans-serif;padding-bottom:85px}
-header{background:#123522;padding:22px 12px;text-align:center;border-bottom:2px solid #39e879}
+body{
+ margin:0;background:#07140e;color:white;
+ font-family:Arial,sans-serif;padding-bottom:85px
+}
+header{
+ background:#123522;padding:20px 12px;
+ text-align:center;border-bottom:2px solid #39e879
+}
 header h1{margin:0;color:#39e879;font-size:25px}
 header p{margin:7px 0 0;color:#ddd}
-nav{display:flex;overflow-x:auto;background:#10251a;padding:9px;gap:7px;position:sticky;top:0;z-index:5}
-nav button,.btn{border:0;border-radius:9px;padding:11px 14px;background:#245438;color:white;font-weight:bold;white-space:nowrap}
+nav{
+ display:flex;overflow-x:auto;background:#10251a;
+ padding:9px;gap:7px;position:sticky;top:0;z-index:5
+}
+nav button,.btn{
+ border:0;border-radius:9px;padding:11px 14px;
+ background:#245438;color:white;font-weight:bold;
+ white-space:nowrap
+}
 nav button.active,.btn.green{background:#39a85f;color:#06150c}
-main{padding:14px}
+main{padding:13px}
 .page{display:none}
 .page.active{display:block}
 h2{color:#39e879;margin-top:10px}
-.card{background:#123522;border:1px solid #286442;border-radius:13px;padding:15px;margin:10px 0}
-.card h3{margin:0 0 8px}
-.big{font-size:19px;font-weight:bold}
+.card{
+ background:#123522;border:1px solid #286442;
+ border-radius:13px;padding:14px;margin:10px 0
+}
 .muted{color:#b9c9bf;font-size:13px}
+.big{font-size:20px;font-weight:bold;color:#39e879}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{background:#123522;border:1px solid #286442;border-radius:12px;padding:17px 10px;text-align:center;cursor:pointer}
+.tile{
+ background:#123522;border:1px solid #286442;
+ border-radius:12px;padding:17px 10px;text-align:center;
+ cursor:pointer
+}
 .tile b{display:block;margin-top:8px}
 button{cursor:pointer}
-select{background:#123522;color:white;border:1px solid #39a85f;border-radius:8px;padding:10px}
-input{background:#123522;color:white;border:1px solid #39a85f;border-radius:8px;padding:10px;width:100%}
+select,input{
+ background:#123522;color:white;border:1px solid #39a85f;
+ border-radius:8px;padding:12px;width:100%;margin:6px 0
+}
 .item{padding:12px;border-bottom:1px solid #315440}
-footer{position:fixed;bottom:0;left:0;right:0;background:#10251a;display:flex;justify-content:space-around;padding:10px 3px;z-index:8}
+.calendar{
+ background:#10271a;padding:14px;
+ border:1px solid #286442;border-radius:13px
+}
+.quick{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.quick button,.filters button{
+ border:0;border-radius:8px;padding:9px 12px;
+ background:#245438;color:white
+}
+.filters{
+ display:flex;gap:7px;overflow-x:auto;
+ margin:10px 0;padding-bottom:5px
+}
+.filters button{white-space:nowrap}
+.filters button.active{background:#39e879;color:#06150c}
+.league{
+ background:#10271a;border:1px solid #286442;
+ border-radius:12px;margin:13px 0;overflow:hidden
+}
+.league-title{
+ background:#19452c;padding:12px;
+ color:#49ed85;font-weight:bold
+}
+.match{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:5px;padding:13px 7px;border-bottom:1px solid #315440
+}
+.team{
+ flex:1;min-width:0;text-align:center;
+ font-size:12px;font-weight:bold
+}
+.team img{
+ width:30px;height:30px;object-fit:contain;
+ display:block;margin:0 auto 6px
+}
+.team-name{
+ display:block;overflow-wrap:anywhere
+}
+.score{
+ min-width:75px;text-align:center;
+ font-size:18px;font-weight:bold;color:#39e879
+}
+.status{font-size:10px;color:#b9c9bf;margin-top:5px}
+.loading{text-align:center;padding:25px;color:#39e879}
+.error{color:#ffc56c}
+footer{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#10251a;display:flex;
+ justify-content:space-around;padding:10px 3px;z-index:8
+}
 footer button{background:transparent;border:0;color:white;font-size:12px}
 footer span{display:block;font-size:19px;margin-bottom:3px}
 a{color:#65e994}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>⚽ FOOT MONDIALE</h1>
 <p>Le football du monde entier 🌍</p>
@@ -51,37 +124,74 @@ a{color:#65e994}
 </nav>
 
 <main>
+
 <section id="accueil" class="page active">
 <div class="card">
 <h2>Bienvenue sur FOOT MONDIALE</h2>
-<p>Retrouve le football du monde entier dans une seule application.</p>
-<p class="muted">Matchs • Clubs • Championnats • Actualités</p>
+<p>Le football du monde entier dans une seule application.</p>
+<p class="muted">Matchs • Calendrier • Clubs • Résultats</p>
 </div>
+
 <div class="grid">
 <div class="tile" onclick="ouvrir('matchs')">⚽<b>Matchs et résultats</b></div>
 <div class="tile" onclick="ouvrir('classements')">🏆<b>Classements</b></div>
 <div class="tile" onclick="ouvrir('clubs')">🏟️<b>Clubs et équipes</b></div>
 <div class="tile" onclick="ouvrir('actus')">📰<b>Actualités</b></div>
 </div>
+
 <div class="card">
-<h3>🌍 Le monde du football</h3>
-<p>Choisis une rubrique dans le menu pour commencer.</p>
+<h3>📅 Calendrier mondial</h3>
+<p>Choisis une date et découvre les rencontres programmées.</p>
+<button class="btn green" onclick="ouvrir('matchs')">Voir les matchs</button>
 </div>
 </section>
 
 <section id="matchs" class="page">
+
 <h2>⚽ Matchs et résultats</h2>
-<p class="muted">Choisis un championnat puis charge les rencontres.</p>
+
+<div class="calendar">
+<h3>📅 Choisir une date</h3>
+<input type="date" id="dateMatch">
+
+<div class="quick">
+<button onclick="choisirJour(0)">Aujourd'hui</button>
+<button onclick="choisirJour(1)">Demain</button>
+<button onclick="choisirJour(7)">Dans 7 jours</button>
+<button onclick="choisirJour(30)">Dans 30 jours</button>
+</div>
+
+<button class="btn green" onclick="chargerMatchs()">Afficher les matchs</button>
+</div>
+
+<h2>🏆 Championnats</h2>
+
 <select id="ligue">
+<option value="ALL">Tous les championnats</option>
 <option value="eng.1">Premier League</option>
 <option value="esp.1">Liga espagnole</option>
 <option value="fra.1">Ligue 1</option>
 <option value="ger.1">Bundesliga</option>
 <option value="ita.1">Serie A</option>
 <option value="uefa.champions">Ligue des champions</option>
+<option value="ned.1">Eredivisie</option>
+<option value="por.1">Liga portugaise</option>
+<option value="usa.1">MLS</option>
+<option value="mex.1">Liga MX</option>
+<option value="sco.1">Scottish Premiership</option>
 </select>
-<button class="btn green" onclick="chargerMatchs()">Afficher</button>
-<div id="listeMatchs" class="card">Appuie sur Afficher pour charger les matchs.</div>
+
+<div class="filters">
+<button class="active" onclick="filtrerMode('all',this)">Tous</button>
+<button onclick="filtrerMode('upcoming',this)">À venir</button>
+<button onclick="filtrerMode('live',this)">En direct</button>
+<button onclick="filtrerMode('finished',this)">Terminés</button>
+</div>
+
+<div id="messageMatch" class="muted"></div>
+<div id="listeMatchs" class="card">
+Choisis une date puis appuie sur Afficher les matchs.
+</div>
 </section>
 
 <section id="classements" class="page">
@@ -106,16 +216,16 @@ a{color:#65e994}
 
 <section id="actus" class="page">
 <h2>📰 Actualités du football</h2>
-<p class="muted">Les actualités nécessitent une connexion Internet.</p>
+<p class="muted">Actualités et événements football.</p>
 <button class="btn green" onclick="chargerActus()">Charger les actualités</button>
-<div id="listeActus" class="card">Appuie sur le bouton pour essayer de charger les nouvelles.</div>
+<div id="listeActus" class="card">Appuie pour charger.</div>
 </section>
 
 <section id="alertes" class="page">
 <h2>🔔 Alertes et notifications</h2>
 <div class="card">
 <h3>Notifications</h3>
-<p>Autorise les notifications si ton téléphone et son navigateur les prennent en charge.</p>
+<p>Active les notifications si ton téléphone les prend en charge.</p>
 <button class="btn green" onclick="activerAlertes()">Activer les notifications</button>
 <p id="etatAlerte" class="muted">Aucune autorisation demandée.</p>
 </div>
@@ -125,11 +235,11 @@ a{color:#65e994}
 <h2>ℹ️ À propos</h2>
 <div class="card">
 <h3>FOOT MONDIALE</h3>
-<p>Une application consacrée au football mondial.</p>
 <p>Créée par Khadim Diakhaté.</p>
-<p class="muted">Version 2.0</p>
+<p>Version 3.0</p>
 </div>
 </section>
+
 </main>
 
 <footer>
@@ -141,109 +251,407 @@ a{color:#65e994}
 </footer>
 
 <script>
-const clubs=[
-"Paris Saint-Germain","Real Madrid","FC Barcelona","Arsenal",
-"Liverpool","Bayern Munich","Juventus","Inter Milan",
-"Manchester City","Atlético Madrid","Chelsea","Manchester United",
-"AC Milan","Borussia Dortmund","Olympique de Marseille"
+
+// CONFIGURATION
+const API_BASE =
+"https://site.api.espn.com/apis/site/v2/sports/soccer/";
+
+const championnats = [
+"eng.1","esp.1","fra.1","ger.1","ita.1",
+"uefa.champions","ned.1","por.1","usa.1",
+"mex.1","sco.1"
 ];
+
+const nomsLigues = {
+"eng.1":"Premier League",
+"esp.1":"Liga espagnole",
+"fra.1":"Ligue 1",
+"ger.1":"Bundesliga",
+"ita.1":"Serie A",
+"uefa.champions":"Ligue des champions",
+"ned.1":"Eredivisie",
+"por.1":"Liga portugaise",
+"usa.1":"MLS",
+"mex.1":"Liga MX",
+"sco.1":"Scottish Premiership"
+};
+
+const clubs=[
+"Paris Saint-Germain","Real Madrid","FC Barcelona",
+"Arsenal","Liverpool","Bayern Munich","Juventus",
+"Inter Milan","Manchester City","Atlético Madrid",
+"Chelsea","Manchester United","AC Milan",
+"Borussia Dortmund","Olympique de Marseille"
+];
+
+let tousLesMatchs=[];
+let modeMatch="all";
 
 function ouvrir(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  const page=document.getElementById(id);
- if(page) page.classList.add('active');
+ if(page)page.classList.add('active');
+
  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- if(btn) btn.classList.add('active');
+ if(btn)btn.classList.add('active');
+
  window.scrollTo(0,0);
- if(id==='clubs') afficherClubs();
+ if(id==='clubs')afficherClubs();
 }
-function afficherClubs(){
- const zone=document.getElementById('listeClubs');
- zone.innerHTML=clubs.map(c=>`<div class="card item" onclick="voirClub('${c.replace(/'/g,"\\'")}')">🏟️ ${c} <span style="float:right">›</span></div>`).join('');
+
+function dateLocale(date){
+ return date.getFullYear()+"-"+
+ String(date.getMonth()+1).padStart(2,"0")+"-"+
+ String(date.getDate()).padStart(2,"0");
 }
-function filtrerClubs(){
- const q=document.getElementById('rechercheClub').value.toLowerCase();
- document.getElementById('listeClubs').innerHTML=clubs.filter(c=>c.toLowerCase().includes(q)).map(c=>`<div class="card item" onclick="voirClub('${c.replace(/'/g,"\\'")}')">🏟️ ${c} ›</div>`).join('');
+
+document.getElementById('dateMatch').value=dateLocale(new Date());
+
+function choisirJour(nombre){
+ const d=new Date();
+ d.setDate(d.getDate()+nombre);
+ document.getElementById('dateMatch').value=dateLocale(d);
+ chargerMatchs();
 }
-async function voirClub(nom){
- const zone=document.getElementById('detailsClub');
- zone.innerHTML=`<div class="card"><h3>${nom}</h3><p>Chargement des informations et des joueurs...</p></div>`;
+
+function filtrerMode(mode,btn){
+ modeMatch=mode;
+ document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ afficherTousLesMatchs();
+}
+
+function echapper(texte){
+ return String(texte??"").replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+
+function heureMatch(date){
+ if(!date)return "Heure inconnue";
+ return new Date(date).toLocaleTimeString("fr-FR",{
+ hour:"2-digit",minute:"2-digit",timeZone:"Africa/Dakar"
+ });
+}
+
+function estEnDirect(status){
+ return ["STATUS_IN_PROGRESS","STATUS_HALFTIME","STATUS_FIRST_HALF",
+ "STATUS_SECOND_HALF","STATUS_EXTRA_TIME","STATUS_PENALTY_SHOOTOUT"]
+ .includes(status);
+}
+
+function estTermine(status){
+ return status==="STATUS_FINAL" ||
+ status==="STATUS_FULL_TIME" ||
+ status==="STATUS_FINAL_AET" ||
+ status==="STATUS_FINAL_PEN";
+}
+
+// CHARGEMENT DES MATCHS
+async function chargerMatchs(){
+
+ const zone=document.getElementById('listeMatchs');
+ const message=document.getElementById('messageMatch');
+
+ const date=document.getElementById('dateMatch').value;
+ const ligue=document.getElementById('ligue').value;
+
+ if(!date){
+  message.textContent="Choisis une date.";
+  return;
+ }
+
+ const dateAPI=date.replaceAll("-","");
+ const competitions=ligue==="ALL"?championnats:[ligue];
+
+ zone.innerHTML='<div class="loading">⚽ Recherche des rencontres...</div>';
+ message.textContent="Recherche dans "+competitions.length+" championnat(s).";
+
+ tousLesMatchs=[];
+
+ // Plusieurs championnats sont chargés en parallèle
+ const resultats=await Promise.allSettled(
+  competitions.map(async code=>{
+   const url=API_BASE+code+
+    "/scoreboard?dates="+dateAPI+"&limit=100";
+
+   const response=await fetch(url);
+
+   if(!response.ok){
+    throw new Error("Erreur "+response.status+" pour "+code);
+   }
+
+   return {code,data:await response.json()};
+  })
+ );
+
+ let erreurs=0;
+
+ resultats.forEach(resultat=>{
+  if(resultat.status==="rejected"){
+   erreurs++;
+   return;
+  }
+
+  const {code,data}=resultat.value;
+
+  (data.events||[]).forEach(event=>{
+   const competition=event.competitions?.[0];
+   const equipes=competition?.competitors||[];
+
+   const domicile=equipes.find(e=>e.homeAway==="home");
+   const exterieur=equipes.find(e=>e.homeAway==="away");
+
+   if(!domicile||!exterieur)return;
+
+   tousLesMatchs.push({
+    nom:nomsLigues[code]||code,
+    code:code,
+    date:event.date,
+    statut:competition.status?.type?.name||"",
+    detail:competition.status?.type?.detail||"",
+    domicile:domicile,
+    exterieur:exterieur
+   });
+  });
+ });
+
+ tousLesMatchs.sort((a,b)=>new Date(a.date)-new Date(b.date));
+
+ if(tousLesMatchs.length===0){
+  zone.innerHTML='<div class="center">Aucun match trouvé pour cette date et ces compétitions.</div>';
+
+  message.textContent=erreurs===competitions.length?
+   "Connexion impossible avec les serveurs. Vérifie Internet et les autorisations réseau de l'application.":
+   "Aucune rencontre disponible dans les compétitions consultées.";
+
+  return;
+ }
+
+ message.textContent=tousLesMatchs.length+
+ " rencontre(s) trouvée(s)."+
+ (erreurs?" Certains championnats n'ont pas répondu.":"");
+
+ afficherTousLesMatchs();
+}
+
+function afficherTousLesMatchs(){
+
+ const zone=document.getElementById('listeMatchs');
+
+ let liste=[...tousLesMatchs];
+
+ if(modeMatch==="upcoming"){
+  liste=liste.filter(m=>
+   !estEnDirect(m.statut)&&!estTermine(m.statut)
+  );
+ }
+
+ if(modeMatch==="live"){
+  liste=liste.filter(m=>estEnDirect(m.statut));
+ }
+
+ if(modeMatch==="finished"){
+  liste=liste.filter(m=>estTermine(m.statut));
+ }
+
+ if(!liste.length){
+  zone.innerHTML='<div class="center">Aucun match dans cette catégorie.</div>';
+  return;
+ }
+
+ const groupes={};
+
+ liste.forEach(m=>{
+  if(!groupes[m.nom])groupes[m.nom]=[];
+  groupes[m.nom].push(m);
+ });
+
+ zone.innerHTML=Object.entries(groupes).map(([nom,matchs])=>`
+ <div class="league">
+  <div class="league-title">🏆 ${echapper(nom)} (${matchs.length})</div>
+
+  ${matchs.map(m=>{
+   const a=m.domicile;
+   const b=m.exterieur;
+   const status=m.statut;
+   const direct=estEnDirect(status);
+   const fini=estTermine(status);
+
+   const scoreA=a.score??"-";
+   const scoreB=b.score??"-";
+
+   const etat=direct?"🔴 EN DIRECT":
+    fini?"TERMINÉ":echapper(m.detail||"À VENIR");
+
+   return `
+   <div class="match">
+    <div class="team">
+     ${a.team?.logo?`<img src="${echapper(a.team.logo)}" alt="">`:""}
+     <span class="team-name">${echapper(a.team?.displayName||"Équipe domicile")}</span>
+    </div>
+
+    <div class="score">
+     ${direct||fini?scoreA+" - "+scoreB:heureMatch(m.date)}
+     <div class="status">${etat}</div>
+    </div>
+
+    <div class="team">
+     ${b.team?.logo?`<img src="${echapper(b.team.logo)}" alt="">`:""}
+     <span class="team-name">${echapper(b.team?.displayName||"Équipe extérieure")}</span>
+    </div>
+   </div>`;
+  }).join("")}
+ </div>
+ `).join("");
+}
+
+// CLASSEMENTS
+async function chargerClassement(){
+
+ const z=document.getElementById('listeClassement');
+ const id=document.getElementById('ligueClassement').value;
+
+ z.innerHTML="Chargement du classement...";
+
  try{
-  const r=await fetch('https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t='+encodeURIComponent(nom));
+  const r=await fetch(API_BASE+id+"/standings");
+
+  if(!r.ok)throw Error("Erreur serveur "+r.status);
+
   const d=await r.json();
-  if(!d.teams||!d.teams[0]) throw Error();
+  const entries=d.children?.[0]?.standings?.entries||
+   d.standings?.entries||[];
+
+  z.innerHTML=entries.length?entries.map((e,i)=>{
+   const stats=e.stats||[];
+   const get=k=>stats.find(s=>s.name===k)?.displayValue??"-";
+
+   return `<div class="item">
+    <b>${i+1}. ${echapper(e.team?.displayName||"Club")}</b><br>
+    <span class="muted">
+    MJ ${get("gamesPlayed")} • Pts ${get("points")} •
+    V ${get("wins")} • N ${get("ties")} • D ${get("losses")}
+    </span>
+   </div>`;
+  }).join(""):"Classement indisponible.";
+ }catch(e){
+  z.innerHTML="Impossible de charger le classement. Réessaie plus tard.";
+ }
+}
+
+// CLUBS
+function afficherClubs(){
+ const q=document.getElementById('rechercheClub').value.toLowerCase();
+
+ document.getElementById('listeClubs').innerHTML=
+ clubs.filter(c=>c.toLowerCase().includes(q)).map(c=>
+ `<div class="card item" onclick="voirClub('${c.replace(/'/g,"\\'")}')">
+ 🏟️ ${echapper(c)} <span style="float:right">›</span>
+ </div>`
+ ).join("");
+}
+
+function filtrerClubs(){afficherClubs();}
+
+async function voirClub(nom){
+
+ const zone=document.getElementById('detailsClub');
+ zone.innerHTML=`<div class="card">Chargement de ${echapper(nom)}...</div>`;
+
+ try{
+  const r=await fetch(
+   "https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t="+
+   encodeURIComponent(nom)
+  );
+
+  const d=await r.json();
+
+  if(!d.teams||!d.teams[0])throw Error();
+
   const t=d.teams[0];
+
   let joueurs=[];
+
   try{
-   const rp=await fetch('https://www.thesportsdb.com/api/v1/json/123/lookup_all_players.php?id='+t.idTeam);
+   const rp=await fetch(
+    "https://www.thesportsdb.com/api/v1/json/123/lookup_all_players.php?id="+t.idTeam
+   );
    const dp=await rp.json();
    joueurs=dp.player||[];
   }catch(e){}
-  zone.innerHTML=`<div class="card">
-  <h3>${t.strTeam}</h3>
-  ${t.strBadge?`<img src="${t.strBadge}" style="width:85px;height:85px;object-fit:contain">`:''}
-  <p>🏆 Championnat : ${t.strLeague||'Non renseigné'}</p>
-  <p>📍 Pays : ${t.strCountry||'Non renseigné'}</p>
-  <p>${t.strStadium||''}</p>
-  <h3>👕 Joueurs</h3>
-  ${joueurs.length?joueurs.map(j=>`<div class="item">${j.strCutout?`<img src="${j.strCutout}" style="width:48px;height:48px;object-fit:contain;vertical-align:middle">`:''} <b>${j.strPlayer}</b><br><span class="muted">${j.strPosition||'Poste non renseigné'} • ${j.strNationality||'Nationalité non renseignée'}</span></div>`).join(''):'Joueurs indisponibles pour le moment.'}
+
+  zone.innerHTML=`
+  <div class="card">
+   <h3>${echapper(t.strTeam)}</h3>
+   ${t.strBadge?`<img src="${echapper(t.strBadge)}" style="width:85px;height:85px;object-fit:contain">`:""}
+   <p>🏆 Championnat : ${echapper(t.strLeague||"Non renseigné")}</p>
+   <p>📍 Pays : ${echapper(t.strCountry||"Non renseigné")}</p>
+   <p>🏟️ Stade : ${echapper(t.strStadium||"Non renseigné")}</p>
+   <h3>👕 Joueurs</h3>
+   ${joueurs.length?joueurs.map(j=>`
+    <div class="item">
+     ${j.strCutout?`<img src="${echapper(j.strCutout)}" style="width:48px;height:48px;object-fit:contain;vertical-align:middle">`:""}
+     <b>${echapper(j.strPlayer)}</b><br>
+     <span class="muted">${echapper(j.strPosition||"Poste inconnu")} • ${echapper(j.strNationality||"Nationalité inconnue")}</span>
+    </div>
+   `).join(""):"Joueurs indisponibles."}
   </div>`;
  }catch(e){
-  zone.innerHTML=`<div class="card"><h3>${nom}</h3><p>Impossible de charger les informations. Vérifie Internet et réessaie.</p></div>`;
+  zone.innerHTML=`<div class="card">Informations indisponibles pour ${echapper(nom)}. Réessaie plus tard.</div>`;
  }
 }
-async function chargerMatchs(){
- const z=document.getElementById('listeMatchs');
- z.innerHTML='Chargement des matchs...';
- try{
-  const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+document.getElementById('ligue').value+'/scoreboard');
-  const d=await r.json();
-  const events=d.events||[];
-  z.innerHTML=events.length?events.map(e=>{
-   const c=e.competitions?.[0];
-   const equipes=c?.competitors||[];
-   const domicile=equipes.find(x=>x.homeAway==='home');
-   const exterieur=equipes.find(x=>x.homeAway==='away');
-   return `<div class="item"><b>${domicile?.team?.displayName||'Équipe'} - ${exterieur?.team?.displayName||'Équipe'}</b><br><span class="big">${domicile?.score??'-'} : ${exterieur?.score??'-'}</span><br><span class="muted">${c?.status?.type?.detail||e.date||''}</span></div>`;
-  }).join(''):'Aucun match disponible pour le moment.';
- }catch(e){z.innerHTML='Chargement impossible. Vérifie ta connexion Internet.'}
-}
-async function chargerClassement(){
- const z=document.getElementById('listeClassement');
- z.innerHTML='Chargement du classement...';
- try{
-  const id=document.getElementById('ligueClassement').value;
-  const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+id+'/standings');
-  const d=await r.json();
-  const entries=d.children?.[0]?.standings?.entries||d.standings?.entries||[];
-  z.innerHTML=entries.length?entries.map((e,i)=>{
-   const nom=e.team?.displayName||'Club';
-   const stats=e.stats||[];
-   const get=k=>stats.find(s=>s.name===k)?.displayValue??'-';
-   return `<div class="item"><b>${i+1}. ${nom}</b><br><span class="muted">MJ ${get('gamesPlayed')} • Pts ${get('points')} • V ${get('wins')}</span></div>`;
-  }).join(''):'Classement indisponible pour ce championnat.';
- }catch(e){z.innerHTML='Impossible de charger le classement. Réessaie plus tard.'}
-}
+
+// ACTUALITÉS
 async function chargerActus(){
+
  const z=document.getElementById('listeActus');
- z.innerHTML='Recherche des actualités...';
+ z.innerHTML="Chargement...";
+
  try{
-  const url='https://www.thesportsdb.com/api/v1/json/123/eventspastleague.php?id=4328';
-  const r=await fetch(url);
+  const r=await fetch(
+   "https://www.thesportsdb.com/api/v1/json/123/eventspastleague.php?id=4328"
+  );
+
   const d=await r.json();
   const events=d.events||[];
-  z.innerHTML=events.length?events.slice(0,10).map(e=>`<div class="item"><b>${e.strEvent||'Événement football'}</b><br><span class="muted">${e.dateEvent||''}</span></div>`).join(''):'Actualités indisponibles pour le moment.';
- }catch(e){z.innerHTML='Les actualités ne sont pas disponibles. Réessaie plus tard.'}
+
+  z.innerHTML=events.length?
+   events.slice(0,10).map(e=>`
+    <div class="item">
+     <b>${echapper(e.strEvent||"Événement football")}</b><br>
+     <span class="muted">${echapper(e.dateEvent||"")}</span>
+    </div>
+   `).join(""):"Aucun événement disponible.";
+ }catch(e){
+  z.innerHTML="Actualités indisponibles pour le moment.";
+ }
 }
+
+// NOTIFICATIONS
 async function activerAlertes(){
+
  const z=document.getElementById('etatAlerte');
- if(!('Notification' in window)){z.textContent='Les notifications ne sont pas prises en charge ici.';return}
+
+ if(!("Notification" in window)){
+  z.textContent="Notifications non prises en charge.";
+  return;
+ }
+
  try{
   const p=await Notification.requestPermission();
-  z.textContent=p==='granted'?'Autorisation accordée. Les alertes en arrière-plan nécessitent une configuration supplémentaire.': 'Autorisation non accordée.';
- }catch(e){z.textContent='Impossible de demander l’autorisation dans cette application.'}
+
+  z.textContent=p==="granted"?
+   "Autorisation accordée. La programmation des alertes reste à configurer.":
+   "Autorisation non accordée.";
+ }catch(e){
+  z.textContent="Impossible de demander l'autorisation.";
+ }
 }
+
 afficherClubs();
+
 </script>
 </body>
 </html>
